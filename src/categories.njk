@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: 分类
+description: 按分类浏览 souriki.cv 的文章。
+permalink: /categories/
+---
+<div class="page-head">
+  <h1>分类</h1>
+  <p class="lead">按主题浏览文章。</p>
+</div>
+
+<div class="cat-list">
+  {% for cat in collections.categories %}
+  <a href="/categories/{{ cat.slug }}/">{{ cat.name }}（{{ cat.posts.length }}）</a>
+  {% endfor %}
+</div>
+
+<p>也可以按<a href="/tags/" style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px">标签</a>浏览。</p>

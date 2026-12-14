@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: 文章归档
+description: souriki.cv 的全部文章，按年份归档。
+permalink: /archive/
+---
+<div class="page-head">
+  <h1>文章归档</h1>
+  <p class="lead">共 {{ collections.posts.length }} 篇，按时间倒序。</p>
+</div>
+
+{% set currentYear = "" %}
+{% for post in collections.posts %}
+  {% set y = post.date | year %}
+  {% if y != currentYear %}
+    {% set currentYear = y %}
+<h2 class="archive-year">{{ y }}</h2>
+  {% endif %}
+<a class="post" href="{{ post.url }}">
+  <div class="post-top">
+    <h3>{{ post.data.title }}</h3>
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+  </div>
+  <p>{{ post.data.description }}</p>
+  <div class="tags">
+    <span class="tag">{{ post.data.category }}</span>
+    {% for tag in post.data.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+  </div>
+</a>
+{% endfor %}

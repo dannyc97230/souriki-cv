@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: ""
+permalink: /
+---
+<section class="hero">
+  <div class="avatar" aria-hidden="true">D</div>
+  <h1>你好，我是 Danny。<br>这里是我的<em>个人博客</em>。</h1>
+  <p class="lead">记录技术、生活和一些随手想法。不追热点，不赶进度——想到什么，就写下来，慢慢把这个小站养起来。</p>
+  <div class="meta-row">
+    <a class="cta" href="#posts">开始阅读 ↓</a>
+    <span class="pill"><strong>souriki.cv</strong> · 2026 年 12 月上线</span>
+    <span class="pill">中文写作</span>
+  </div>
+</section>
+
+<section id="posts">
+  <div class="section-head">
+    <h2>最新文章</h2>
+    <p><a href="/archive/">全部归档 →</a></p>
+  </div>
+
+  {% for post in collections.posts %}
+    {% if loop.first %}
+  <a class="featured" href="{{ post.url }}" style="display:block">
+    <div class="label">最新一篇 · {{ post.data.category }}</div>
+    <h2>{{ post.data.title }}</h2>
+    <p>{{ post.data.description }}</p>
+    <div class="post-meta">
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+      <span>·</span><span>约 {{ post.content | readingTime }} 分钟</span>
+      <span>·</span><span>{{ post.data.category }}</span>
+    </div>
+  </a>
+    {% else %}
+  <a class="post" href="{{ post.url }}">
+    <div class="post-top">
+      <h3>{{ post.data.title }}</h3>
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+    </div>
+    <p>{{ post.data.description }}</p>
+    <div class="tags">
+      <span class="tag">{{ post.data.category }}</span>
+      {% for tag in post.data.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+    </div>
+  </a>
+    {% endif %}
+  {% endfor %}
+</section>
+
+<div class="grid">
+  <section class="box" id="about">
+    <h3>关于我</h3>
+    <p>我是 Danny，这个博客的作者。souriki.cv 是我的个人站点，用来存放文章、笔记和阶段性的记录。</p>
+    <ul class="about-list">
+      <li>关注技术、效率工具与数字生活</li>
+      <li>喜欢把复杂的事情写简单</li>
+      <li>不定期更新，有想法就写</li>
+    </ul>
+  </section>
+
+  <section class="box" id="subscribe">
+    <h3>保持联系</h3>
+    <p>可以通过 RSS 订阅这个博客，第一时间看到新文章；也可以在归档里按年份翻看旧文。</p>
+    <p style="margin-bottom:0">域名：<a class="inline" href="https://souriki.cv">souriki.cv</a><br>
+    订阅：<a class="inline" href="/feed.xml">RSS Feed</a></p>
+  </section>
+</div>

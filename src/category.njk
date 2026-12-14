@@ -1,0 +1,30 @@
+---
+layout: base.njk
+pagination:
+  data: collections.categories
+  size: 1
+  alias: cat
+permalink: "/categories/{{ cat.slug }}/"
+eleventyComputed:
+  title: "分类：{{ cat.name }}"
+  description: "souriki.cv 中「{{ cat.name }}」分类下的文章。"
+---
+<div class="page-head">
+  <h1>{{ cat.name }}</h1>
+  <p class="lead">这个分类下共 {{ cat.posts.length }} 篇。</p>
+</div>
+
+{% for post in cat.posts %}
+<a class="post" href="{{ post.url }}">
+  <div class="post-top">
+    <h3>{{ post.data.title }}</h3>
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+  </div>
+  <p>{{ post.data.description }}</p>
+  <div class="tags">
+    {% for tag in post.data.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+  </div>
+</a>
+{% endfor %}
+
+<p style="margin-top:24px"><a href="/categories/" style="color:var(--accent);font-weight:600">← 全部分类</a></p>

@@ -1,16 +1,4 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>souriki.cv — Danny 的个人博客</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
+:root{
     --bg:#ffffff;
     --bg-soft:#f6f7f7;
     --ink:#171a1a;
@@ -137,68 +125,25 @@
   footer{border-top:1px solid var(--line);padding:28px 0 36px;margin-top:12px}
   .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
   .foot a{text-decoration:underline;text-underline-offset:3px}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span class="brand-dot"></span>souriki<span>.cv</span></a>
-    <nav class="links" aria-label="主导航">
-      <a href="#" class="active">首页</a>
-      <a href="#posts">文章</a>
-      <a href="#about">关于</a>
-      <a href="#subscribe">联系</a>
-    </nav>
-  </div>
-</header>
 
-<main class="wrap">
-  <!-- Hero -->
-  <section class="hero">
-    <div class="avatar" aria-hidden="true">D</div>
-    <h1>你好，我是 Danny。<br>这里是我的<em>个人博客</em>。</h1>
-    <p class="lead">记录技术、生活和一些随手想法。不追热点，不赶进度——想到什么，就写下来，慢慢把这个小站养起来。</p>
-    <div class="meta-row">
-      <a class="cta" href="#posts">开始阅读 ↓</a>
-      <span class="pill"><strong>souriki.cv</strong> · 2026 年 12 月上线</span>
-      <span class="pill">中文写作</span>
-    </div>
-  </section>
-
-  <!-- Featured / Opening post -->
-  <article class="featured" id="posts" aria-label="开博文：souriki.cv 上线了">
-    <div class="label">置顶 · 第一篇</div>
-    <h2>souriki.cv 上线了：给自己留一个安静写字的地方</h2>
-    <p>12 月 10 日，这个域名正式注册并激活。与其把想法散落在各个平台，不如有一个完全属于自己的角落。这篇文章算是开博的话，也聊聊接下来想在这里写些什么。</p>
-    <div class="post-meta"><span>2026 年 12 月 10 日</span><span>·</span><span>约 3 分钟</span><span>·</span><span>随笔</span></div>
-  </article>
-
-  <!-- About / Subscribe -->
-  <div class="grid">
-    <section class="box" id="about">
-      <h3>关于我</h3>
-      <p>我是 Danny，这个博客的作者。souriki.cv 是我的个人站点，用来存放文章、笔记和阶段性的记录。</p>
-      <ul class="about-list">
-        <li>关注技术、效率工具与数字生活</li>
-        <li>喜欢把复杂的事情写简单</li>
-        <li>不定期更新，有想法就写</li>
-      </ul>
-    </section>
-
-    <section class="box" id="subscribe">
-      <h3>保持联系</h3>
-      <p>这里先留作联系与订阅区。正式上线时，会在这里放上联系邮箱和 RSS 订阅入口，方便你第一时间看到新文章。</p>
-      <p style="margin-bottom:0">域名：<a class="inline" href="#">souriki.cv</a><br>状态：主页草稿，后续会持续完善文章页、归档和 RSS。</p>
-    </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 Danny · souriki.cv</span>
-    <span><a href="#posts">文章</a> &nbsp;·&nbsp; <a href="#about">关于</a> &nbsp;·&nbsp; 回到顶部 ↑</span>
-  </div>
-</footer>
-
-</body>
-</html>
+  /* article page */
+  .article-head{padding:48px 0 8px}
+  .article-head h1{font-size:clamp(30px,5vw,42px)}
+  .article-body{font-size:16.5px;padding:18px 0 8px}
+  .article-body h2{font-family:"Noto Serif SC",serif;font-size:24px;margin:36px 0 12px}
+  .article-body h3{font-family:"Noto Serif SC",serif;font-size:20px;margin:28px 0 10px}
+  .article-body p{margin:0 0 18px}
+  .article-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .article-body blockquote{margin:0 0 18px;padding:4px 18px;border-left:3px solid var(--accent);color:var(--muted)}
+  .article-body code{background:var(--bg-soft);padding:2px 6px;border-radius:6px;font-size:.92em}
+  .article-body pre{background:var(--bg-soft);padding:16px;border-radius:12px;overflow-x:auto}
+  .article-body pre code{background:none;padding:0}
+  .article-body img{max-width:100%;border-radius:12px}
+  .article-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:24px 0 8px;margin-top:28px;font-size:14.5px}
+  .article-nav a{color:var(--accent);font-weight:600}
+  .page-head{padding:48px 0 10px}
+  .page-head h1{font-size:clamp(30px,5vw,42px)}
+  .archive-year{font-family:"Noto Serif SC",serif;font-size:22px;margin:32px 0 4px}
+  .cat-list{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+  .cat-list a{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;font-size:14px;color:var(--muted)}
+  .cat-list a:hover{border-color:var(--accent);color:var(--ink)}

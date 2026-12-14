@@ -1,0 +1,1 @@
+{"description":"souriki.cv — Danny 的个人博客（Eleventy 静态站点）","devDependencies":{"@11ty/eleventy":"^3.0.0"},"engines":{"node":">=18"},"name":"souriki-cv-blog","private":true,"scripts":{"build":"eleventy","clean":"rm -rf _site","serve":"eleventy --serve"},"type":"commonjs","version":"1.0.0"}

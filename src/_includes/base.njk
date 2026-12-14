@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>{% if title %}{{ title }} — {% endif %}{{ site.title }} · {{ site.subtitle }}</title>
+<meta name="description" content="{{ description or site.description }}" />
+<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="brand-dot"></span>souriki<span>.cv</span></a>
+    <nav class="links" aria-label="主导航">
+      <a href="/" {% if page.url == "/" %}class="active"{% endif %}>首页</a>
+      <a href="/archive/" {% if page.url == "/archive/" %}class="active"{% endif %}>文章</a>
+      <a href="/categories/" {% if "/categories/" in page.url %}class="active"{% endif %}>分类</a>
+      <a href="/about/" {% if page.url == "/about/" %}class="active"{% endif %}>关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+{{ content | safe }}
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Danny · souriki.cv</span>
+    <span><a href="/archive/">文章</a> &nbsp;·&nbsp; <a href="/about/">关于</a> &nbsp;·&nbsp; <a href="/feed.xml">RSS</a></span>
+  </div>
+</footer>
+</body>
+</html>

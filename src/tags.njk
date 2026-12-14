@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: 标签
+description: 按标签浏览 souriki.cv 的文章。
+permalink: /tags/
+---
+<div class="page-head">
+  <h1>标签</h1>
+  <p class="lead">按标签浏览文章。</p>
+</div>
+
+<div class="cat-list">
+  {% for tag in collections.tagList %}
+  <a href="#{{ tag.name }}">{{ tag.name }}（{{ tag.posts.length }}）</a>
+  {% endfor %}
+</div>
+
+{% for tag in collections.tagList %}
+<h2 class="archive-year" id="{{ tag.name }}">{{ tag.name }}</h2>
+  {% for post in tag.posts %}
+<a class="post" href="{{ post.url }}">
+  <div class="post-top">
+    <h3>{{ post.data.title }}</h3>
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+  </div>
+  <p>{{ post.data.description }}</p>
+</a>
+  {% endfor %}
+{% endfor %}
